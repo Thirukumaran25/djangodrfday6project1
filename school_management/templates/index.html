@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="container mx-auto bg-white rounded-lg shadow-lg p-6">
+        <h1 class="text-3xl font-bold text-center text-blue-600 mb-6">School Management System</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="bg-blue-100 p-4 rounded-lg shadow">
+                <h2 class="text-xl font-semibold text-blue-800 mb-2">Schools 🏫</h2>
+                <ul>
+                    {% for school in schools %}
+                        <li class="bg-white p-2 rounded-md shadow-sm mb-2">{{ school.name }} ({{ school.address }})</li>
+                    {% empty %}
+                        <li class="text-gray-500">No schools found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            
+            <div class="bg-green-100 p-4 rounded-lg shadow">
+                <h2 class="text-xl font-semibold text-green-800 mb-2">Teachers 🧑‍🏫</h2>
+                <ul>
+                    {% for teacher in teachers %}
+                        <li class="bg-white p-2 rounded-md shadow-sm mb-2">
+                            {{ teacher.name }}
+                            <p class="text-xs text-gray-500">Teaches:
+                            {% for subject in teacher.subjects.all %}
+                                {{ subject.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                            </p>
+                        </li>
+                    {% empty %}
+                        <li class="text-gray-500">No teachers found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="bg-yellow-100 p-4 rounded-lg shadow">
+                <h2 class="text-xl font-semibold text-yellow-800 mb-2">Students 🎓</h2>
+                <ul>
+                    {% for student in students %}
+                        <li class="bg-white p-2 rounded-md shadow-sm mb-2">
+                            {{ student.name }} ({{ student.school.name }})
+                        </li>
+                    {% empty %}
+                        <li class="text-gray-500">No students found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
